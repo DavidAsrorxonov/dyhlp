@@ -9,3 +9,11 @@ source "$ROOT_DIR/lib/project.sh" || exit 1
 source "$ROOT_DIR/lib/table.sh" || exit 1
 source "$ROOT_DIR/lib/selection.sh" || exit 1
 source "$ROOT_DIR/lib/shutdown.sh" || exit 1
+
+main() {
+    printf 'Welcome to DYHLP!\n'
+    printf 'Project directory: %s\n' "$ROOT_DIR"
+    printf 'Arguments received: %d\n' "$#"
+}
+
+main "$@"
