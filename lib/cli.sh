@@ -100,5 +100,9 @@ parse_args() {
         esac
     done
 
+    if [[ -z "$SORT_KEY" ]]; then
+        SORT_KEY="port"
+    fi
+
     return 0
 }
