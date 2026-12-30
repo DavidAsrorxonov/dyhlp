@@ -1,2 +1,11 @@
 #!/bin/bash
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)" || exit 1
+
+source "$ROOT_DIR/lib/utils.sh" || exit 1
+source "$ROOT_DIR/lib/cli.sh" || exit 1
+source "$ROOT_DIR/lib/discovery.sh" || exit 1
+source "$ROOT_DIR/lib/process.sh" || exit 1
+source "$ROOT_DIR/lib/project.sh" || exit 1
+source "$ROOT_DIR/lib/table.sh" || exit 1
+source "$ROOT_DIR/lib/selection.sh" || exit 1
+source "$ROOT_DIR/lib/shutdown.sh" || exit 1
