@@ -1,6 +1,7 @@
 MODE="dev"
 PORT=""
 READ_ONLY=0
+SORT_KEY=""
 
 print_version() {
     printf 'dyhlp %s\n' "$VERSION"
@@ -65,6 +66,30 @@ parse_args() {
                 MODE="port"
                 PORT="$2"
                 READ_ONLY=1
+                shift 2
+                ;;
+
+            --sort)
+                if [[ $# -lt 2 || -z "$2" || "$2" == -* ]]; then
+                    printf 'Error: --sort requires a value.\n' >&2
+                    return 2
+                fi
+
+                if [[ -n "$SORT_KEY" ]]; then
+                    printf 'Error: --sort cannot be specified twice.\n' >&2
+                    return 2
+                fi
+
+                case "$2" in
+                    port|memory|uptime)
+                        SORT_KEY="$2"
+                        ;;
+                    *)
+                        printf 'Error: Only port, memory or uptime sort keys are acceptable for now.\n' >&2
+                        return 2
+                        ;;
+                esac
+
                 shift 2
                 ;;
 
