@@ -122,6 +122,15 @@ parse_args() {
         esac
     done
 
+    if [[ "$MODE" == "all" && -n "$PORT" ]]; then
+        printf 'Error: --all and --port cannot be used together.\n' >&2
+        return 2
+    fi
+
+    if [[ -n "$PORT" ]]; then
+        MODE="port"
+    fi
+
     if [[ -z "$SORT_KEY" ]]; then
         SORT_KEY="port"
     fi
