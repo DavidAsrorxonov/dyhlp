@@ -75,8 +75,18 @@ parse_args() {
                     printf 'Error: --port requires a value.\n' >&2
                     return 2
                 fi
-                MODE="port"
-                PORT="$2"
+
+                if [[ -n "$PORT" ]]; then
+                    printf 'Error: --port cannot be specified twice.\n' >&2
+                    return 2
+                fi
+
+                if ! validate_port "$2"; then
+                    printf 'Error: Port must be a decimal number from 1 to 65535.\n' >&2
+                    return 2
+                fi
+
+                PORT="${BASH_REMATCH[1]}"
                 READ_ONLY=1
                 shift 2
                 ;;
