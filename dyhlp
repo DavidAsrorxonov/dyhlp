@@ -29,6 +29,7 @@ main() {
     printf 'Mode: %s\n' "$MODE"
     printf 'Port: %s\n' "$PORT"
     printf 'Read only: %d\n' "$READ_ONLY"
+    printf 'Sort key: %s\n' "$SORT_KEY"
 }
 
 main "$@"
