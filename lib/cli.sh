@@ -34,6 +34,18 @@ EXAMPLES
 EOF
 }
 
+validate_port() {
+    if [[ ! "$1" =~ ^0*([1-9][0-9]{0,4})$ ]]; then
+        return 1
+    fi
+
+    if [[ "${BASH_REMATCH[1]}" -gt 65535 ]]; then
+        return 1
+    fi
+
+    return 0
+}
+
 parse_args() {
     while [[ $# -gt 0 ]]; do
         case "$1" in
