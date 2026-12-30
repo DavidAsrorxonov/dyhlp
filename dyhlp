@@ -12,9 +12,18 @@ source "$ROOT_DIR/lib/selection.sh" || exit 1
 source "$ROOT_DIR/lib/shutdown.sh" || exit 1
 
 main() {
+    case "$1" in
+        --help)
+            print_help
+            return 0
+            ;;
+        --version)
+            print_version
+            return 0
+            ;;
+    esac
+    
     printf 'Welcome to DYHLP!\n'
-    printf 'Project directory: %s\n' "$ROOT_DIR"
-    printf 'Arguments received: %d\n' "$#"
 }
 
 main "$@"
