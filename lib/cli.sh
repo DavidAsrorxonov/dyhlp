@@ -1,3 +1,7 @@
+MODE="dev"
+PORT=""
+READ_ONLY=0
+
 print_version() {
     printf 'dyhlp %s\n' "$VERSION"
 }
@@ -27,4 +31,49 @@ EXAMPLES
     dyhlp --sort memory
     dyhlp --list --sort uptime
 EOF
+}
+
+parse_args() {
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+            --help)
+                MODE="help"
+                return 0
+                ;;
+            
+            --version)
+                MODE="version"
+                return 0
+                ;;
+            
+            --list)
+                READ_ONLY=1
+                shift
+                ;;
+
+            --all)
+                MODE="all"
+                READ_ONLY=1
+                shift
+                ;;
+
+            --port)
+                if [[ $# -lt 2 || -z "$2" || "$2" == -* ]]; then
+                    printf 'Error: --port requires a value.\n' >&2
+                    return 2
+                fi
+                MODE="port"
+                PORT="$2"
+                READ_ONLY=1
+                shift 2
+                ;;
+
+            *)
+                printf 'Error: Unknown argument: %s\n' "$1" >&2
+                return 2
+                ;;
+        esac
+    done
+
+    return 0
 }
