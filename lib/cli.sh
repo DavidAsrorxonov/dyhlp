@@ -47,15 +47,17 @@ validate_port() {
 }
 
 parse_args() {
+    local info_mode=""
+
     while [[ $# -gt 0 ]]; do
         case "$1" in
             --help)
-                MODE="help"
+                info_mode="help"
                 return 0
                 ;;
             
             --version)
-                MODE="version"
+                info_mode="version"
                 return 0
                 ;;
             
@@ -133,6 +135,10 @@ parse_args() {
 
     if [[ -z "$SORT_KEY" ]]; then
         SORT_KEY="port"
+    fi
+
+    if [[ -n "$info_mode" ]]; then
+        MODE="$info_mode"
     fi
 
     return 0
