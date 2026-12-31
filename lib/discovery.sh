@@ -12,6 +12,42 @@ reset_listeners() {
     SOCKET_PORTS=()
 }
 
+capture_listeners() (
+    local temp_dir output status
+
+    umask 077
+
+    temp_dir="$(/usr/bin/mktemp -d /tmp/dyhlp.XXXXXXXX)" || {
+        printf 'Error: Cannot create temporary directory.\n' >&2
+        exit 1
+    }
+
+    trap '/bin/rm -f "$temp_dir/errors";/bin/rmdir "$temp_dir"' EXIT
+
+    output="$(/usr/sbin/lsof -nP -iTCP -sTCP:LISTEN -Fpcufn \
+        2>"$temp_dir/errors")"
+
+    status=$?
+
+    if [[ -s "$temp_dir/errors" ]]; then
+        printf 'Error: lsof reported incomplete or failed discovery.\n' >&2
+        exit 1
+    fi
+
+    if [[ "$status" -eq 1 && -z "$output" ]]; then
+        exit 0
+    fi
+
+    if [[ "$status" -ne 0 ]]; then
+        printf 'Error: lsof exited with status %d.\n' "$status" >&2
+        exit 1
+    fi
+
+    if [[ -n "$output" ]]; then
+        printf '%s\n' "$output"
+    fi
+)
+
 parse_listeners() {
     local line tag value i # added `i` as index of the records that will be stored
     local pid="" command="" owner="" fd="" port=""
