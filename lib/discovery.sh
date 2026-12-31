@@ -25,7 +25,7 @@ capture_listeners() (
     trap '/bin/rm -f "$temp_dir/errors";/bin/rmdir "$temp_dir"' EXIT
 
     output="$(/usr/sbin/lsof -nP -iTCP -sTCP:LISTEN -Fpcufn \
-        2>"$temp_dir/errors")"
+    2>"$temp_dir/errors")"
 
     status=$?
 
