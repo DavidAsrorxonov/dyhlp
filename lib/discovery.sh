@@ -61,3 +61,17 @@ parse_listeners() {
         esac
     done
 }
+
+print_sockets() {
+    local i
+
+    for i in "${!SOCKET_PIDS[@]}"; do
+        printf '[%d] PID=%q COMMAND=%q UID=%q FD=%q PORT=%q\n' \
+            "$i" \
+            "${SOCKET_PIDS[i]}" \
+            "${SOCKET_COMMANDS[i]}" \
+            "${SOCKET_OWNERS[i]}" \
+            "${SOCKET_FDS[i]}" \
+            "${SOCKET_PORTS[i]}"
+    done
+}
