@@ -53,12 +53,12 @@ parse_args() {
         case "$1" in
             --help)
                 info_mode="help"
-                return 0
+                shift
                 ;;
             
             --version)
                 info_mode="version"
-                return 0
+                shift
                 ;;
             
             --list)
