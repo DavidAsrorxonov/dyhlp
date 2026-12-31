@@ -95,6 +95,29 @@ parse_listeners() {
     done
 }
 
+discover_listeners() {
+    local snapshot
+
+    reset_listeners
+
+    if ! snapshot="$(capture_listeners)"; then
+        READ_ONLY=1
+        return 1
+    fi
+
+    if [[ -z "$snapshot" ]]; then
+        return 0
+    fi
+
+    if ! parse_listeners <<< "$snapshot"; then
+        reset_listeners
+        READ_ONLY=1
+        return 1
+    fi
+
+    return 0
+}
+
 print_sockets() {
     local i
 
