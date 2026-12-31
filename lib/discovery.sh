@@ -51,6 +51,7 @@ capture_listeners() (
 parse_listeners() {
     local line tag value i # added `i` as index of the records that will be stored
     local pid="" command="" owner="" fd="" port=""
+    local state="start"
 
     reset_listeners
 
@@ -58,23 +59,25 @@ parse_listeners() {
         tag="${line:0:1}"
         value="${line:1}"
 
-        case "$tag" in
-            p)
+        case "$state:$tag" in
+            start:p|done:p)
                 pid="$value"
                 command=""
                 owner=""
                 fd=""
+                state="process"
                 ;;
-            c)
+            process:c)
                 command="$value"
                 ;;
-            u)
+            process:u)
                 owner="$value"
                 ;;
-            f)
+            process:f|done:f)
                 fd="$value"
+                state="file"
                 ;;
-            n)
+            file:n)
                 port="${value##*:}"
 
                 if [[ ! "$pid" =~ ^[1-9][0-9]*$ || -z "$fd" || "$value" != *:* ]] ||
@@ -90,9 +93,22 @@ parse_listeners() {
                 SOCKET_OWNERS[i]="$owner"
                 SOCKET_FDS[i]="$fd"
                 SOCKET_PORTS[i]="${BASH_REMATCH[1]}"
+
+                state="done"
+                ;;
+            *)
+                printf 'Error: Unexpected listener field sequence.\n' >&2
+                return 1
                 ;;
         esac
     done
+
+    if [[ "$state" != "start" && "$state" != "done" ]]; then
+        printf 'Error: Incomplete listener record.\n' >&2
+        return 1
+    fi
+
+    return 0
 }
 
 discover_listeners() {
