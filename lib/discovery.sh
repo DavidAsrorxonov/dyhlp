@@ -1,3 +1,9 @@
+SOCKET_PIDS=()
+SOCKET_COMMANDS=()
+SOCKET_OWNERS=()
+SOCKET_FDS=()
+SOCKET_PORTS=()
+
 parse_listeners() {
     local line tag value
     local pid="" command="" owner="" fd="" port=""
