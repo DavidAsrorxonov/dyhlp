@@ -41,22 +41,19 @@ parse_listeners() {
             n)
                 port="${value##*:}"
 
-                if [[ ! "$pid" =~ ^[1-9][0-9]*$ || -z "$fd" || "$value" != *:* ]] || ! validate_port "$port"; then
+                if [[ ! "$pid" =~ ^[1-9][0-9]*$ || -z "$fd" || "$value" != *:* ]] ||
+                    ! validate_port "$port"; then
                     printf 'Error: Invalid listener record.\n' >&2
                     return 1
                 fi
 
                 i="${#SOCKET_PIDS[@]}"
-                
+
                 SOCKET_PIDS[i]="$pid"
                 SOCKET_COMMANDS[i]="$command"
                 SOCKET_OWNERS[i]="$owner"
                 SOCKET_FDS[i]="$fd"
                 SOCKET_PORTS[i]="${BASH_REMATCH[1]}"
-                ;;
-
-                printf 'PID=%q COMMAND=%q UID=%q FD=%q PORT=%q\n' \
-                "$pid" "$command" "$owner" "$fd" "$port"
                 ;;
         esac
     done
