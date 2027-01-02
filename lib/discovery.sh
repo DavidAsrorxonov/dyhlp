@@ -29,7 +29,7 @@ capture_listeners() (
 
     status=$?
 
-    if [[ -s "$temp_dir/errors" ]]; then
+    if [[ ! -f "$temp_dir/errors" || -s "$temp_dir/errors" ]]; then
         printf 'Error: lsof reported incomplete or failed discovery.\n' >&2
         exit 1
     fi
