@@ -125,6 +125,18 @@ parse_listeners() {
     return 0
 }
 
+sorted_socket_keys() (
+    local i 
+    set -o pipefail
+
+    for i in "${!SOCKET_PIDS[@]}"; do
+        printf '%s %s %s\n' \
+            "${SOCKET_PIDS[i]}" \
+            "${SOCKET_PORTS[i]}" \
+            "$i"
+    done | LC_ALL=C /usr/bin/sort -k1,1n -k2,2n -k3,3n
+)
+
 discover_listeners() {
     local snapshot
 
