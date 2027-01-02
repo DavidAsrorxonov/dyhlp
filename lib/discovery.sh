@@ -4,12 +4,26 @@ SOCKET_OWNERS=()
 SOCKET_FDS=()
 SOCKET_PORTS=()
 
+PROCESS_PIDS=()
+PROCESS_COMMANDS=()
+PROCESS_OWNERS=()
+PROCESS_PORTS=()
+
 reset_listeners() {
+    reset_groups
+
     SOCKET_PIDS=()
     SOCKET_COMMANDS=()
     SOCKET_OWNERS=()
     SOCKET_FDS=()
     SOCKET_PORTS=()
+}
+
+reset_groups() {
+    PROCESS_PIDS=()
+    PROCESS_COMMANDS=()
+    PROCESS_OWNERS=()
+    PROCESS_PORTS=()
 }
 
 capture_listeners() (
