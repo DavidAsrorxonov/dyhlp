@@ -137,6 +137,38 @@ sorted_socket_keys() (
     done | LC_ALL=C /usr/bin/sort -k1,1n -k2,2n -k3,3n
 )
 
+group_listeners() {
+    local keys pid port i row
+    local last_pid="" last_port=""
+
+    reset_groups
+
+    if [[ ${#SOCKET_PIDS[@]} -eq 0 ]]; then
+        return 0
+    fi
+
+    keys="$(sorted_socket_keys)" || {
+        printf 'Error: Could not sort listener records.\n' >&2
+        return 1
+    }
+
+    while read -r pid port i; do
+        if [[ "$pid" != "$last_pid" ]]; then
+            row="${#PROCESS_PIDS[@]}"
+            PROCESS_PIDS[row]="$pid"
+
+            PROCESS_COMMANDS[row]="${SOCKET_COMMANDS[i]}"
+            PROCESS_OWNERS[row]="${SOCKET_OWNERS[i]}"
+            PROCESS_PORTS[row]="$port"
+        elif [[ "$port" != "$last_port" ]]; then
+            PROCESS_PORTS[row]+=",$port"
+        fi
+
+        last_pid="$pid"
+        last_port="$port"
+    done <<< "$keys"
+}
+
 discover_listeners() {
     local snapshot
 
@@ -151,7 +183,7 @@ discover_listeners() {
         return 0
     fi
 
-    if ! parse_listeners <<< "$snapshot"; then
+    if ! parse_listeners <<< "$snapshot" || ! group_listeners; then
         reset_listeners
         READ_ONLY=1
         return 1
@@ -171,5 +203,19 @@ print_sockets() {
             "${SOCKET_OWNERS[i]}" \
             "${SOCKET_FDS[i]}" \
             "${SOCKET_PORTS[i]}"
+    done
+}
+
+# I added this for testing purposes only
+print_processes() {
+    local i
+
+    for i in "${!PROCESS_PIDS[@]}"; do
+        printf '[%d] PID=%s COMMAND=%q UID=%q PORTS=%s\n' \
+            "$i" \
+            "${PROCESS_PIDS[i]}" \
+            "${PROCESS_COMMANDS[i]}" \
+            "${PROCESS_OWNERS[i]}" \
+            "${PROCESS_PORTS[i]}"
     done
 }
